@@ -24,6 +24,8 @@ A scanner that respects .gitignore finds the files. A background process watches
 
 I can search all my saved projects at once. Scripts can search from the command line and get the results as JSON.
 
+![Recall searching two saved projects at once. While I type "fingerp", it suggests the rest of the word in grey. When I finish the misspelled word "fingerprnt", it matches "fingerprint" and lists 12 results across Recall and LuxCore, with the matching lines highlighted in the preview.](docs/portfolio/search.gif)
+
 ## The hard part
 
 Indexing a whole drive used about 8% of the CPU on a 24-thread machine. My first measurement used files that Windows had already cached, so it missed the main limit. In a run on partly uncached files, less than one thread was busy, and the reader threads spent 96% of their time inside file reads. Going from 3 reader threads to 16 took indexing of uncached files from 894 to 3,616 files a second.
